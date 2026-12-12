@@ -21,13 +21,12 @@
 </div></div>
 <script>
 var firebaseConfig={apiKey:"AIzaSyAWE1qNsnveq8nZP7Jk2lloUw-FGTh4g1w",authDomain:"waluya-motor.firebaseapp.com",databaseURL:"https://waluya-motor-default-rtdb.firebaseio.com",projectId:"waluya-motor",storageBucket:"waluya-motor.firebasestorage.app",messagingSenderId:"590030037404",appId:"1:590030037404:web:e801ea057f64dc6fb4e859"};
-firebase.initializeApp(firebaseConfig);
-var dbRef=firebase.database().ref('waluya/data');
+var dbRef=null; try{ firebase.initializeApp(firebaseConfig); dbRef=firebase.database().ref('waluya/data'); }catch(e){}
 let DB={barang:[{id:1,nama:"Oli MPX 1L",jual:55000,beli:45000,stok:3,datang:3,terjual:0},{id:2,nama:"Kampas Rem Beat",jual:35000,beli:25000,stok:10,datang:10,terjual:0}],trans:[]};
 let cart=[];let isAdmin=false;
 function toArr(x){if(!x) return []; if(Array.isArray(x)) return x; return Object.values(x);}
-dbRef.on('value',function(snap){try{if(snap.val()){let v=snap.val();DB={barang:toArr(v.barang),trans:toArr(v.trans)};}else{dbRef.set(DB);}}catch(e){} render();});
-function save(){dbRef.set(DB);}
+if(dbRef)dbRef.on('value',function(snap){try{if(snap.val()){let v=snap.val();DB={barang:toArr(v.barang),trans:toArr(v.trans)};}else{dbRef.set(DB);}}catch(e){} render();});
+function save(){if(dbRef)dbRef.set(DB);}
 function loginKasir(){if(document.getElementById('passKasir').value=='kasir123'){isAdmin=false;document.getElementById('loginKasir').classList.add('hide');document.getElementById('loginAdminBox').classList.add('hide');document.getElementById('mainApp').classList.remove('hide');document.getElementById('roleLabel').innerText='KASIR';document.getElementById('bAdmin').classList.add('hide');document.getElementById('lapAdminBox').classList.add('hide');document.getElementById('lapKasirBox').classList.remove('hide');render();show('kasir');}else alert('Password Kasir salah!');}
 function logout(){isAdmin=false;cart=[];document.getElementById('mainApp').classList.add('hide');document.getElementById('loginAdminBox').classList.add('hide');document.getElementById('loginKasir').classList.remove('hide');document.getElementById('roleLabel').innerText='LOGIN';document.getElementById('passKasir').value='';document.getElementById('pass').value='';}
 function showLoginAdmin(){document.getElementById('loginKasir').classList.add('hide');document.getElementById('loginAdminBox').classList.remove('hide');}
