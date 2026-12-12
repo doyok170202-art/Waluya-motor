@@ -1,57 +1,40 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WALUYA MOTOR - V6.1 ONLINE FIX</title>
-<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
-<style>
-*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f2f2f2}header{background:#111;color:#fff;padding:14px;text-align:center}header b{font-size:20px;color:#ffcc00}.top{display:flex;gap:8px;padding:10px}.top button{flex:1;padding:12px;border:0;border-radius:10px;font-weight:bold;background:#111;color:#fff}.top button.on{background:#ffcc00;color:#000}.card{background:#fff;margin:10px;border-radius:12px;padding:12px}input{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px}button.btn{width:100%;padding:12px;border:0;border-radius:10px;background:#111;color:#fff;font-weight:bold;margin-top:6px}.btn-y{background:#ffcc00;color:#000}.btn-red{background:#e11d48;color:#fff}.item{border:1px solid #eee;border-radius:10px;padding:10px;margin:8px 0;display:flex;justify-content:space-between;gap:8px}.low{border:2px solid red}.small{font-size:12px;color:#555}.hide{display:none}.badge{background:red;color:#fff;padding:2px 7px;border-radius:20px;font-size:11px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid #ddd;padding:6px;text-align:left}th{background:#111;color:#fff}.online{color:#4ade80;font-size:12px}
-</style></head>
+<title>WALUYA MOTOR</title>
+<style>*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f2f2f2}header{background:#111;color:#fff;padding:14px;text-align:center}header b{font-size:20px;color:#ffcc00}.top{display:flex;gap:8px;padding:10px}.top button{flex:1;padding:12px;border:0;border-radius:10px;font-weight:bold;background:#111;color:#fff}.top button.on{background:#ffcc00;color:#000}.card{background:#fff;margin:10px;border-radius:12px;padding:12px}input{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px}button.btn{width:100%;padding:12px;border:0;border-radius:10px;background:#111;color:#fff;font-weight:bold;margin-top:6px}.btn-y{background:#ffcc00;color:#000}.btn-red{background:#e11d48;color:#fff}.item{border:1px solid #eee;border-radius:10px;padding:10px;margin:8px 0;display:flex;justify-content:space-between;gap:8px}.small{font-size:12px;color:#555}.hide{display:none}</style></head>
 <body>
-<header><b>WALUYA MOTOR</b><br><span id="roleLabel">LOGIN</span><br><span class="online">● ONLINE - Nyambung 2 HP</span></header>
+<header><b>WALUYA MOTOR</b><br><span id="roleLabel">LOGIN</span></header>
+
 <div id="loginKasir" class="card"><h3>LOGIN KASIR</h3><input id="passKasir" type="password" placeholder="Password Kasir"><button class="btn btn-y" onclick="loginKasir()">MASUK KASIR</button><p class="small">Kasir: kasir123</p><button class="btn" onclick="showLoginAdmin()">MASUK ADMIN</button></div>
-<div id="loginAdminBox" class="card hide"><h3>LOGIN ADMIN</h3><input id="pass" type="password" placeholder="Password Admin"><button class="btn" onclick="login()">MASUK ADMIN</button><button class="btn" onclick="backKasirLogin()">KEMBALI KE KASIR</button></div>
+
+<div id="loginAdminBox" class="card hide"><h3>LOGIN ADMIN</h3><input id="passAdmin" type="password" placeholder="Password Admin"><button class="btn" onclick="loginAdmin()">MASUK ADMIN</button><p class="small">Admin: admin123</p><button class="btn" onclick="backKasirLogin()">KEMBALI KE KASIR</button></div>
+
 <div id="mainApp" class="hide">
-<div class="top"><button id="bKasir" class="on" onclick="show('kasir')">KASIR</button><button id="bAdmin" onclick="show('admin')">ADMIN</button><button id="bLap" onclick="show('lap')">LAPORAN</button></div>
-<button class="btn btn-red" onclick="logout()" style="margin:0 10px;width:calc(100% - 20px)">LOGOUT - KELUAR</button>
-<div id="kasir" class="card"><input id="cari" placeholder="Cari barang..." oninput="render()"><div id="listKasir"></div><h3>Keranjang</h3><div id="cart"></div><b id="total">Total: Rp 0</b><button class="btn btn-y" onclick="checkout()">JUAL / BAYAR</button><button class="btn" onclick="closeStore()">TUTUP TOKO - Kirim WA Admin</button><h3>Riwayat Transaksi Kasir</h3><div id="riwKasir"></div></div>
-<div id="admin" class="card hide"><h3>+ Tambah Barang Baru</h3><input id="aNama" placeholder="Nama barang"><input id="aJual" type="number" placeholder="Harga Jual"><input id="aBeli" type="number" placeholder="Harga Beli (rahasia)"><input id="aStok" type="number" placeholder="Stok Awal"><button class="btn btn-y" onclick="addBarang()">TAMBAH BARANG</button><h3>Daftar Barang - Admin Bisa Ubah</h3><div id="listAdmin"></div><h3>Riwayat Transaksi - Admin</h3><div id="riwAdmin"></div></div>
-<div id="lap" class="card hide">
-<div id="lapKasirBox"><h3>📊 LAPORAN KASIR</h3><div id="lapKasir"></div><button class="btn btn-y" onclick="kirimLapKasirWA()">KIRIM LAPORAN KASIR KE WA</button></div>
-<div id="lapAdminBox"><hr><h3>📊 LAPORAN ADMIN - SEBULAN</h3><div id="laporan"></div><button class="btn" onclick="kirimLaporanWA()">KIRIM LAPORAN ADMIN KE WA 085883539176</button></div>
-</div></div>
+<div class="top"><button id="bKasir" class="on" onclick="showPage('kasir')">KASIR</button><button id="bAdmin" onclick="showPage('admin')">ADMIN</button><button id="bLap" onclick="showPage('lap')">LAPORAN</button></div>
+<button class="btn btn-red" onclick="logout()" style="margin:0 10px;width:calc(100% - 20px)">LOGOUT</button>
+<div id="kasir" class="card"><input id="cari" placeholder="Cari barang..." oninput="render()"><div id="listKasir"></div><h3>Keranjang</h3><div id="cart"></div><b id="total">Total: Rp 0</b><button class="btn btn-y" onclick="checkout()">JUAL / BAYAR</button></div>
+<div id="admin" class="card hide"><h3>+ Tambah Barang</h3><input id="aNama" placeholder="Nama barang"><input id="aJual" type="number" placeholder="Harga Jual"><input id="aStok" type="number" placeholder="Stok"><button class="btn btn-y" onclick="addBarang()">TAMBAH BARANG</button><div id="listAdmin"></div></div>
+<div id="lap" class="card hide"><h3>LAPORAN</h3><div id="laporan"></div></div>
+</div>
+
 <script>
-var firebaseConfig={apiKey:"AIzaSyAWE1qNsnveq8nZP7Jk2lloUw-FGTh4g1w",authDomain:"waluya-motor.firebaseapp.com",databaseURL:"https://waluya-motor-default-rtdb.firebaseio.com",projectId:"waluya-motor",storageBucket:"waluya-motor.firebasestorage.app",messagingSenderId:"590030037404",appId:"1:590030037404:web:e801ea057f64dc6fb4e859"};
-var dbRef=null; try{ firebase.initializeApp(firebaseConfig); dbRef=firebase.database().ref('waluya/data'); }catch(e){}
-let DB={barang:[{id:1,nama:"Oli MPX 1L",jual:55000,beli:45000,stok:3,datang:3,terjual:0},{id:2,nama:"Kampas Rem Beat",jual:35000,beli:25000,stok:10,datang:10,terjual:0}],trans:[]};
-let cart=[];let isAdmin=false;
-function toArr(x){if(!x) return []; if(Array.isArray(x)) return x; return Object.values(x);}
-if(dbRef)dbRef.on('value',function(snap){try{if(snap.val()){let v=snap.val();DB={barang:toArr(v.barang),trans:toArr(v.trans)};}else{dbRef.set(DB);}}catch(e){} render();});
-function save(){if(dbRef)dbRef.set(DB);}
-function loginKasir(){if(document.getElementById('passKasir').value=='kasir123'){isAdmin=false;document.getElementById('loginKasir').classList.add('hide');document.getElementById('loginAdminBox').classList.add('hide');document.getElementById('mainApp').classList.remove('hide');document.getElementById('roleLabel').innerText='KASIR';document.getElementById('bAdmin').classList.add('hide');document.getElementById('lapAdminBox').classList.add('hide');document.getElementById('lapKasirBox').classList.remove('hide');render();show('kasir');}else alert('Password Kasir salah!');}
-function logout(){isAdmin=false;cart=[];document.getElementById('mainApp').classList.add('hide');document.getElementById('loginAdminBox').classList.add('hide');document.getElementById('loginKasir').classList.remove('hide');document.getElementById('roleLabel').innerText='LOGIN';document.getElementById('passKasir').value='';document.getElementById('pass').value='';}
-function showLoginAdmin(){document.getElementById('loginKasir').classList.add('hide');document.getElementById('loginAdminBox').classList.remove('hide');}
-function backKasirLogin(){document.getElementById('loginAdminBox').classList.add('hide');document.getElementById('loginKasir').classList.remove('hide');}
-function show(p){if(p=='admin'&&!isAdmin){alert('Hanya Admin!');return;}['kasir','admin','lap'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById(p).classList.remove('hide');render();}
-function rupiah(n){return 'Rp '+Number(n).toLocaleString('id-ID')}
-function render(){try{
-let q=(document.getElementById('cari').value||'').toLowerCase();
-let lk=document.getElementById('listKasir');if(!lk)return;lk.innerHTML='';
-DB.barang.filter(b=>b.nama.toLowerCase().includes(q)).forEach(b=>{
-let low=b.stok<=2?'<span class="badge">STOK MAU ABIS! SISA '+b.stok+'</span>':'';
-lk.innerHTML+=`<div class="item ${b.stok<=2?'low':''}"><div><b>${b.nama}</b><br>${rupiah(b.jual)}<br><span class="small">Stok: ${b.stok} ${low}</span></div><button onclick="addCart(${b.id})" style="padding:10px 16px;border:0;border-radius:10px;background:#ffcc00;font-weight:bold">+ JUAL</button></div>`;});
-let c=document.getElementById('cart');c.innerHTML='';let tot=0;
-cart.forEach((it,i)=>{let b=DB.barang.find(x=>x.id==it.id);if(!b)return;tot+=b.jual*it.qty;c.innerHTML+=`<div>${b.nama} x ${it.qty} = ${rupiah(b.jual*it.qty)} <button onclick="cart.splice(${i},1);render()">x</button></div>`});
-document.getElementById('total').innerText='Total: '+rupiah(tot);
-document.getElementById('riwKasir').innerHTML=DB.trans.slice(-10).reverse().map(t=>`<div class="small">${t.tgl} - ${t.items} - ${rupiah(t.total)}</div>`).join('')||'Belum ada transaksi';
-let la=document.getElementById('listAdmin');la.innerHTML='';
-DB.barang.forEach(b=>{la.innerHTML+=`<div class="item"><div><b>${b.nama}</b><br>Jual: ${rupiah(b.jual)} | Beli: ${rupiah(b.beli)}<br>Stok: ${b.stok} | Datang: ${b.datang} | Terjual: ${b.terjual||0}<br>${b.stok<=2?'<b style="color:red">⚠ STOK MAU ABIS!</b>':''}</div><div style="min-width:140px"><input type="number" id="j${b.id}" placeholder="Harga Jual baru"><input type="number" id="s${b.id}" placeholder="+ Tambah Stok"><button class="btn" onclick="upd(${b.id})">SIMPAN</button><button class="btn" onclick="waLow(${b.id})">KIRIM WA STOK ABIS</button></div></div>`});
-document.getElementById('riwAdmin').innerHTML=DB.trans.slice(-20).reverse().map(t=>`<div class="small">${t.tgl} - ${t.items} - Jual: ${rupiah(t.total)} - Modal: ${rupiah(t.modal||0)} - Untung: ${rupiah(t.total-(t.modal||0))}</div>`).join('')||'Belum ada';
-let pendapatan=DB.trans.reduce((a,t)=>a+t.total,0);let totalKeluar=DB.trans.reduce((a,t)=>a+t.qty,0);
-let rincian=DB.trans.slice().reverse().map(t=>`<tr><td>${t.tgl}</td><td>${t.items}</td><td>${t.qty} pcs</td><td>${rupiah(t.total)}</td></tr>`).join('')||'<tr><td colspan=4>Belum ada barang keluar</td></tr>';
-document.getElementById('lapKasir').innerHTML=`<p><b>Pendapatan:</b> ${rupiah(pendapatan)}<br><b>Total Barang Keluar:</b> ${totalKeluar} pcs<br><b>Rincian Barang Keluar:</b></p><table><tr><th>Tanggal</th><th>Barang</th><th>Qty</th><th>Total</th></tr>${rincian}</table>`;
-let rows=DB.barang.map(b=>{let nilaiSisa=b.stok*b.jual;return `<tr><td>${b.nama}</td><td>${b.datang}</td><td>${b.terjual||0}</td><td>${b.stok}</td><td>${rupiah(b.jual)}</td><td>${rupiah(nilaiSisa)}</td></tr>`}).join('');
-let totalNilaiSisa=DB.barang.reduce((a,b)=>a+b.stok*b.jual,0);
-document.getElementById('laporan').innerHTML=`<p><b>Total Pendapatan Sebulan:</b> ${rupiah(pendapatan)}<br><b>Total Nilai Sisa Stok x Harga Jual:</b> ${rupiah(totalNilaiSisa)}</p><table><tr><th>Nama Barang</th><th>Stok Sebulan</th><th>Penjualan Sebulan</th><th>Sisa Stok</th><th>Harga Jual</th><th>Sisa x Harga Jual</th></tr>${rows}</table>`;
-}catch(e){console.log(e)}}
-function addCart(id){let b=DB.barang.find(x=>x.id==id);if(b.stok<=0){alert('Stok abis!');return}let e=cart.find(x=>x.id==id);if(e)e.qty++;else cart.push({id,qty:1});render();}
-function checkout(){if(!cart.length){alert('Keranjang kosong');return}let total=0,modal=0,qty=0,items='';cart.for
+var barang = JSON.parse(localStorage.getItem('waluya_barang') || '[{"id":1,"nama":"Oli MPX 1L","jual":55000,"stok":3},{"id":2,"nama":"Kampas Rem Beat","jual":35000,"stok":10}]');
+var trans = JSON.parse(localStorage.getItem('waluya_trans') || '[]');
+var cart = [];
+var isAdmin = false;
+function save(){ localStorage.setItem('waluya_barang', JSON.stringify(barang)); localStorage.setItem('waluya_trans', JSON.stringify(trans)); }
+function rupiah(n){ return 'Rp ' + Number(n).toLocaleString('id-ID'); }
+function showLoginAdmin(){ document.getElementById('loginKasir').classList.add('hide'); document.getElementById('loginAdminBox').classList.remove('hide'); }
+function backKasirLogin(){ document.getElementById('loginAdminBox').classList.add('hide'); document.getElementById('loginKasir').classList.remove('hide'); }
+function loginKasir(){ if(document.getElementById('passKasir').value == 'kasir123'){ isAdmin=false; masuk('KASIR'); } else { alert('Password Kasir salah! Isi: kasir123'); } }
+function loginAdmin(){ if(document.getElementById('passAdmin').value == 'admin123'){ isAdmin=true; masuk('ADMIN'); } else { alert('Password Admin salah! Isi: admin123'); } }
+function masuk(role){ document.getElementById('loginKasir').classList.add('hide'); document.getElementById('loginAdminBox').classList.add('hide'); document.getElementById('mainApp').classList.remove('hide'); document.getElementById('roleLabel').innerText = role; if(!isAdmin){ document.getElementById('bAdmin').classList.add('hide'); } else { document.getElementById('bAdmin').classList.remove('hide'); } render(); showPage('kasir'); }
+function logout(){ isAdmin=false; cart=[]; document.getElementById('mainApp').classList.add('hide'); document.getElementById('loginAdminBox').classList.add('hide'); document.getElementById('loginKasir').classList.remove('hide'); document.getElementById('roleLabel').innerText='LOGIN'; document.getElementById('passKasir').value=''; document.getElementById('passAdmin').value=''; }
+function showPage(p){ if(p=='admin' && !isAdmin){ alert('Hanya Admin!'); return; } ['kasir','admin','lap'].forEach(function(x){ document.getElementById(x).classList.add('hide'); }); document.getElementById(p).classList.remove('hide'); render(); }
+function render(){ var q=(document.getElementById('cari').value||'').toLowerCase(); var lk=document.getElementById('listKasir'); lk.innerHTML=''; barang.filter(function(b){return b.nama.toLowerCase().indexOf(q)>-1}).forEach(function(b){ lk.innerHTML += '<div class="item"><div><b>'+b.nama+'</b><br>'+rupiah(b.jual)+'<br><span class="small">Stok: '+b.stok+'</span></div><button onclick="addCart('+b.id+')" style="padding:10px 16px;border:0;border-radius:10px;background:#ffcc00;font-weight:bold">+ JUAL</button></div>'; }); var c=document.getElementById('cart'); c.innerHTML=''; var tot=0; cart.forEach(function(it,i){ var b=barang.find(function(x){return x.id==it.id}); if(!b) return; tot+=b.jual*it.qty; c.innerHTML += '<div>'+b.nama+' x '+it.qty+' = '+rupiah(b.jual*it.qty)+' <button onclick="cart.splice('+i+',1);render()">x</button></div>'; }); document.getElementById('total').innerText='Total: '+rupiah(tot); var la=document.getElementById('listAdmin'); la.innerHTML=''; barang.forEach(function(b){ la.innerHTML += '<div class="item"><div><b>'+b.nama+'</b><br>Jual: '+rupiah(b.jual)+' | Stok: '+b.stok+'</div><button onclick="hapus('+b.id+')" style="width:auto;padding:8px 12px;border:0;border-radius:8px;background:#e11d48;color:#fff">HAPUS</button></div>'; }); var pend=trans.reduce(function(a,t){return a+t.total},0); document.getElementById('laporan').innerHTML='<b>Pendapatan:</b> '+rupiah(pend)+'<br><b>Transaksi:</b> '+trans.length+'x<br><br>'+trans.slice(-10).reverse().map(function(t){return '<div class="small">'+t.tgl+' - '+t.items+' - '+rupiah(t.total)+'</div>'}).join(''); }
+function addCart(id){ var b=barang.find(function(x){return x.id==id}); if(b.stok<=0){ alert('Stok abis!'); return; } var e=cart.find(function(x){return x.id==id}); if(e) e.qty++; else cart.push({id:id,qty:1}); render(); }
+function checkout(){ if(!cart.length){ alert('Keranjang kosong'); return; } var tot=0, items=''; cart.forEach(function(it){ var b=barang.find(function(x){return x.id==it.id}); tot+=b.jual*it.qty; items+=b.nama+' x'+it.qty+', '; b.stok-=it.qty; }); trans.push({tgl:new Date().toLocaleString('id-ID'), items:items, total:tot}); cart=[]; save(); render(); alert('Berhasil! Total '+rupiah(tot)); }
+function addBarang(){ var n=document.getElementById('aNama').value; var j=document.getElementById('aJual').value; var s=document.getElementById('aStok').value; if(!n||!j){ alert('Isi nama dan harga dulu'); return; } barang.push({id:Date.now(), nama:n, jual:Number(j), stok:Number(s||0)}); document.getElementById('aNama').value=''; document.getElementById('aJual').value=''; document.getElementById('aStok').value=''; save(); render(); alert('Barang ditambah!'); }
+function hapus(id){ barang=barang.filter(function(x){return x.id!=id}); save(); render(); }
+render();
+</script></body></html>
